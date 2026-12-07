@@ -1,6 +1,6 @@
 use indexmap::IndexSet;
 use oxc_allocator::{TakeIn, Vec as ArenaVec};
-use oxc_ast::{NONE, ast::*};
+use oxc_ast::ast::*;
 use oxc_diagnostics::OxcDiagnostic;
 use oxc_semantic::SymbolFlags;
 use oxc_span::SPAN;
@@ -53,7 +53,7 @@ pub fn compile_template<'a>(
                             TemplateKind::Html => imports.html_element(ctx),
                             TemplateKind::Svg => imports.svg_element(ctx),
                         },
-                        NONE,
+                        None,
                         ArenaVec::from_value_in(t.statics.into(), ctx),
                         false,
                         ctx,
@@ -65,7 +65,7 @@ pub fn compile_template<'a>(
                             TemplateKind::Html => imports.html_template(ctx),
                             TemplateKind::Svg => imports.svg_template(ctx),
                         },
-                        NONE,
+                        None,
                         ArenaVec::from_value_in(t.statics.into(), ctx),
                         false,
                         ctx,
@@ -81,7 +81,6 @@ pub fn compile_template<'a>(
                         SPAN,
                         t.flags as f64,
                         None,
-                        NumberBase::Decimal,
                         ctx,
                     ))
                     .into(),
@@ -99,7 +98,7 @@ pub fn compile_template<'a>(
                 let template_descriptor = Expression::CallExpression(CallExpression::boxed(
                     SPAN,
                     imports.template_descriptor(ctx),
-                    NONE,
+                    None,
                     arguments,
                     false,
                     ctx,
@@ -110,11 +109,10 @@ pub fn compile_template<'a>(
                     ArenaVec::from_value_in(
                         VariableDeclarator::new(
                             SPAN,
-                            VariableDeclarationKind::Const,
                             BindingPattern::BindingIdentifier(BindingIdentifier::boxed(
                                 SPAN, uid.name, ctx,
                             )),
-                            NONE,
+                            None,
                             Some(if dedupe_strings {
                                 Expression::CallExpression(CallExpression::boxed(
                                     SPAN,
@@ -123,7 +121,7 @@ pub fn compile_template<'a>(
                                         Str::from_str_in("__IVI_TPL__", ctx),
                                         ctx,
                                     )),
-                                    NONE,
+                                    None,
                                     ArenaVec::from_array_in([template_descriptor.into()], ctx),
                                     false,
                                     ctx,
@@ -166,7 +164,7 @@ pub fn compile_template<'a>(
                 let call = Expression::CallExpression(CallExpression::boxed(
                     SPAN,
                     imports.create_from_template(ctx),
-                    NONE,
+                    None,
                     call_expressions,
                     false,
                     ctx,
@@ -212,14 +210,8 @@ fn op_codes_into_expression<'a>(
             SPAN,
             ArenaVec::from_iter_in(
                 op_codes.iter().map(|o| {
-                    Expression::NumericLiteral(NumericLiteral::boxed(
-                        SPAN,
-                        *o as f64,
-                        None,
-                        NumberBase::Decimal,
-                        ctx,
-                    ))
-                    .into()
+                    Expression::NumericLiteral(NumericLiteral::boxed(SPAN, *o as f64, None, ctx))
+                        .into()
                 }),
                 ctx,
             ),

@@ -101,7 +101,7 @@ fn update_prop_op_codes<'a>(
                         let i = v >> prop_op::DATA_SHIFT;
                         let s = &tpl_strings[i as usize];
                         if let ArrayExpressionElement::StringLiteral(s) = s {
-                            if let Some(new_index) = strings.get(s.value.as_str()) {
+                            if let Some(new_index) = s.value.as_str().and_then(|v| strings.get(v)) {
                                 op.value = ((v & ((1 << prop_op::DATA_SHIFT) - 1))
                                     | ((*new_index as u32) << prop_op::DATA_SHIFT))
                                     as f64;

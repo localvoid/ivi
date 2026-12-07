@@ -1,8 +1,5 @@
 use oxc_allocator::Vec as ArenaVec;
-use oxc_ast::{
-    NONE,
-    ast::{CallExpression, Expression},
-};
+use oxc_ast::ast::{CallExpression, Expression};
 use oxc_span::SPAN;
 
 use crate::context::TraverseCtx;
@@ -16,7 +13,7 @@ pub fn oveo_intrinsic<'a>(
     Expression::CallExpression(CallExpression::boxed(
         SPAN,
         callee,
-        NONE,
+        None,
         ArenaVec::from_array_in([expr.into()], ctx),
         false,
         ctx,

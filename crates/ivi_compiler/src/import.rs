@@ -1,10 +1,7 @@
 use oxc_allocator::Vec as ArenaVec;
-use oxc_ast::{
-    NONE,
-    ast::{
-        Expression, IdentifierName, ImportDeclaration, ImportDeclarationSpecifier,
-        ImportOrExportKind, ImportSpecifier, ModuleExportName, Statement, Str, StringLiteral,
-    },
+use oxc_ast::ast::{
+    Expression, IdentifierName, ImportDeclaration, ImportDeclarationSpecifier, ImportOrExportKind,
+    ImportSpecifier, ModuleExportName, Statement, Str, StringLiteral,
 };
 use oxc_semantic::SymbolFlags;
 use oxc_span::SPAN;
@@ -93,7 +90,7 @@ impl<'a> ImportSymbols<'a> {
                 Some(specifiers),
                 StringLiteral::new(SPAN, Str::from_str_in("ivi", ctx), None, ctx),
                 None,
-                NONE,
+                None,
                 ImportOrExportKind::Value,
                 ctx,
             )));
@@ -112,7 +109,7 @@ impl<'a> ImportSymbols<'a> {
                 Some(specifiers),
                 StringLiteral::new(SPAN, Str::from_str_in("oveo", ctx), None, ctx),
                 None,
-                NONE,
+                None,
                 ImportOrExportKind::Value,
                 ctx,
             )));

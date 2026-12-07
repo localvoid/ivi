@@ -105,16 +105,8 @@ impl<'a> Traverse<'a, TraverseCtxState<'a>> for ModuleCompiler<'a, '_> {
                 if let Some(IviSymbol::Component) = self.resolve(&expr.callee, ctx.scoping()) {
                     if let Some(Argument::ArrowFunctionExpression(expr)) = expr.arguments.get_mut(0)
                     {
-                        if expr.expression {
-                            if let Some(Statement::ExpressionStatement(expr_stmt)) =
-                                &mut expr.body.statements.get_mut(0)
-                            {
-                                expr_stmt.expression = oveo_intrinsic(
-                                    expr_stmt.expression.take_in(ctx),
-                                    self.imports.hoist(ctx),
-                                    ctx,
-                                );
-                            }
+                        if let Some(body) = expr.body.as_expression_mut() {
+                            *body = oveo_intrinsic(body.take_in(ctx), self.imports.hoist(ctx), ctx);
                         }
                     }
                 }

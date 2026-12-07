@@ -148,7 +148,7 @@ impl<'a> Parser<'a> {
             scoping,
             quasis,
             expressions,
-            text: quasis[0].value.cooked.unwrap().as_str(),
+            text: quasis[0].value.cooked.and_then(|c| c.as_str()).unwrap(),
             expr_cursor: 0,
         }
     }
@@ -201,7 +201,7 @@ impl<'a> Parser<'a> {
         if self.text.is_empty() && (self.expr_cursor) < self.expressions.len() {
             let i = self.expr_cursor;
             self.expr_cursor += 1;
-            self.text = self.current_element().value.cooked.unwrap().as_str();
+            self.text = self.current_element().value.cooked.and_then(|c| c.as_str()).unwrap();
             Ok(i)
         } else {
             Err(OxcDiagnostic::error("Expected an expression")

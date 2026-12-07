@@ -1,8 +1,8 @@
 use indexmap::IndexSet;
 use oxc_allocator::{TakeIn, Vec as ArenaVec};
 use oxc_ast::{
-    AstBuilder,
     ast::{Expression, Str, StringLiteral, TemplateElement, TemplateElementValue, TemplateLiteral},
+    builder::AstBuilder,
 };
 use oxc_span::SPAN;
 
