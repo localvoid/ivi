@@ -8,7 +8,7 @@
       "tests"
     ],
     "catalog": {
-      "rollup": "^4.52.5",
+      "rollup": "^5.0.0",
       "rolldown": "^1.0.0-beta.43"
     }
   },
